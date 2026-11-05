@@ -1,6 +1,9 @@
 kernel=Image
 
-# If the text shown on the screen disappears off the edge, comment this out
 disable_overscan=1
+
 device_tree=bcm2712d0-rpi-5-b.dtb
+
 dtparam=i2c_arm=on
+
+dtparam=spi=on
