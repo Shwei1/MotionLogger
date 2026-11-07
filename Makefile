@@ -1,8 +1,10 @@
 OF := output
 
-all:
+buildroot:
 	make -C $(OF)
 
 config:
 	make -C $(OF) menuconfig
+
+
 
