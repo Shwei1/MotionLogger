@@ -6,5 +6,6 @@ buildroot:
 config:
 	make -C $(OF) menuconfig
 
+.PHONY: config buildroot
 
 
