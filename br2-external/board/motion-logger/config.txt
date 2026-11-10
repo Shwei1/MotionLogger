@@ -7,3 +7,5 @@ device_tree=bcm2712d0-rpi-5-b.dtb
 dtparam=i2c_arm=on
 
 dtparam=spi=on
+
+dtoverlay=motion-logger
