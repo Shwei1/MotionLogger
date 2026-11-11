@@ -7,8 +7,11 @@
 
 // Type-erased ring buffer core. Should not be used directly, but only through the RING() macros.
 struct RingCore__ {
-    atomic_size_t head;
-    atomic_size_t tail;
+    alignas(64) atomic_size_t head;
+    size_t tail_cached;
+
+    alignas(64) atomic_size_t tail;
+    size_t head_cached;
 
     size_t mask;
     size_t esize;
@@ -21,7 +24,9 @@ void ring_core_init(struct RingCore__ *r, void *storage, size_t esize,
 
 bool ring_core_push(struct RingCore__ *r, void const *el);
 
-bool ring_core_pop(struct RingCore__ *r, void *el);
+bool ring_core_pop(struct RingCore__ *r, void *out);
+
+bool ring_core_peek(struct RingCore__ *r, void *out);
 
 // RING(T, N) is an anonymous struct that can hold N elements of type T, representing a ring buffer.
 // Each expansion defines a distinct type, so to use an instance of it make a typedef:
@@ -70,6 +75,15 @@ bool ring_core_pop(struct RingCore__ *r, void *el);
         typeof(r) rq__ = (r);                                                  \
         static_assert(                                                         \
             __builtin_types_compatible_p(typeof(rq__->type), typeof(out)),     \
-            "ring_pop: out must be a pointer to the ring type");               \
+            "ring_pop: out must be a pointer to the ring type.");              \
         ring_core_pop(&rq__->core, (out));                                     \
+    })
+
+#define ring_peek(r, out)                                                      \
+    ({                                                                         \
+        typeof(r) rpo__ = (r);                                                 \
+        static_assert(                                                         \
+            __builtin_types_compatible_p(typeof(rpo__->type), typeof(out)),    \
+            "ring_peek: out must be a pointer to the ring type.");             \
+        ring_core_peek(&rpo__->core, (out));                                   \
     })
