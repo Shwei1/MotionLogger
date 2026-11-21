@@ -17,9 +17,23 @@ $(BUILD)/%.o: src/%.c | $(BUILD)
 $(BUILD):
 	mkdir -p $@
 
-clean: rm -rf build
+HOST_CC ?= cc
+TEST_BUILD := build/host-test
+GNSS_PURE := src/nmea.c src/gnss_clock.c src/ubx.c
+
+test: $(TEST_BUILD)/test_gnss
+	$<
+
+$(TEST_BUILD)/test_gnss: tests/test_gnss.c $(GNSS_PURE) | $(TEST_BUILD)
+	$(HOST_CC) $(APP_CFLAGS) -g -fsanitize=address,undefined -o $@ tests/test_gnss.c $(GNSS_PURE)
+
+$(TEST_BUILD):
+	mkdir -p $@
+
+clean:
+	rm -rf build
 
 -include $(patsubst %.o,%.d,$(OBJS))
 
-.PHONY: all clean
+.PHONY: all clean test
 
