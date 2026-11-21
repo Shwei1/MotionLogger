@@ -1,34 +1,76 @@
-Language: Cpp
+# Based on the Linux kernel's .clang-format
 BasedOnStyle: LLVM
 
-IndentWidth: 4
+# Indentation: tabs, 8 wide
+UseTab: Always
+TabWidth: 8
+IndentWidth: 8
+ContinuationIndentWidth: 8
+IndentCaseLabels: false
+IndentGotoLabels: false
+IndentPPDirectives: None
 ColumnLimit: 80
-UseTab: Never
 
-# East const
-QualifierAlignment: Custom
-QualifierOrder: [type, const, volatile]
-PointerAlignment: Right
+# Braces: function braces on their own line, everything else attached
+BreakBeforeBraces: Custom
+BraceWrapping:
+    AfterControlStatement: false
+    AfterEnum: false
+    AfterFunction: true
+    AfterStruct: false
+    AfterUnion: false
+    AfterExternBlock: false
+    BeforeElse: false
+    SplitEmptyFunction: true
+    SplitEmptyRecord: true
+# No braces around single-statement bodies (coding-style section 3)
+RemoveBracesLLVM: true
 
-Cpp11BracedListStyle: true
-
-# Braces
-BreakBeforeBraces: Attach
-InsertBraces: true
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: None
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: false
-AllowShortBlocksOnASingleLine: Never
 
-AlignConsecutiveMacros: AcrossComments
-AlignConsecutiveDeclarations: AcrossComments
-AlignConsecutiveAssignments:
-    Enabled: true
-    AlignCompound: true
-    PadOperators: true
-AlignTrailingComments:
-    Kind: Always
-    OverEmptyLines: 1
-AlignArrayOfStructures: Right
+# No column alignment of declarations/assignments
+AlignAfterOpenBracket: Align
+AlignConsecutiveAssignments: false
+AlignConsecutiveDeclarations: false
+AlignConsecutiveMacros: false
+AlignEscapedNewlines: Left
+AlignOperands: true
+AlignTrailingComments: false
+SpacesBeforeTrailingComments: 1
 
+BinPackArguments: true
+BinPackParameters: true
+BreakBeforeBinaryOperators: None
+BreakBeforeTernaryOperators: false
+BreakStringLiterals: false
+AlwaysBreakBeforeMultilineStrings: false
+Cpp11BracedListStyle: false
+KeepEmptyLinesAtTheStartOfBlocks: false
+MaxEmptyLinesToKeep: 1
+
+PenaltyBreakAssignment: 10
+PenaltyBreakBeforeFirstCallParameter: 30
+PenaltyBreakComment: 10
+PenaltyBreakString: 10
+PenaltyExcessCharacter: 100
+PenaltyReturnTypeOnItsOwnLine: 60
+
+PointerAlignment: Right
+DerivePointerAlignment: false
+SpaceAfterCStyleCast: false
+SpaceBeforeParens: ControlStatementsExceptForEachMacros
+SortIncludes: false
+IncludeBlocks: Preserve
 ReflowComments: false
+
+# Deviations from the kernel
+# East const: `char const *` instead of `const char *`
+QualifierAlignment: Custom
+QualifierOrder: [type, const, volatile]
+# Kernel uses Cpp03; Latest is needed for C23 digit separators
+# (1'000'000) and [[attributes]]
+Standard: Latest
