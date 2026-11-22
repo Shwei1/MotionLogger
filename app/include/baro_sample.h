@@ -1,11 +1,9 @@
 #pragma once
 #include "common.h"
 
-typedef struct {
+struct baro_sample {
 	u32 press;
 	s32 temp;
 	alignas(8) s64 ts;
-} BaroDataRaw;
-static_assert(offsetof(BaroDataRaw, ts) == 8);
-
-typedef BaroDataRaw BaroSample;
+};
+static_assert(offsetof(struct baro_sample, ts) == 8);

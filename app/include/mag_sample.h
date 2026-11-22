@@ -2,10 +2,8 @@
 #include "common.h"
 #include <stddef.h>
 
-typedef struct {
+struct mag_sample {
 	s16 x, z, y;
 	alignas(8) s64 ts;
-} MagDataRaw;
-static_assert(offsetof(MagDataRaw, ts) == 8);
-
-typedef MagDataRaw MagSample;
+};
+static_assert(offsetof(struct mag_sample, ts) == 8);

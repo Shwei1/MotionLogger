@@ -1,11 +1,11 @@
 #pragma once
 #include "common.h"
 
-typedef struct {
+struct accel_data_raw {
 	s16 x, y, z;
-} AccelDataRaw;
+};
 
-typedef struct {
+struct accel_sample {
 	s64 ts; // ns
 	s16 x, y, z; // raw
-} AccelSample;
+};
