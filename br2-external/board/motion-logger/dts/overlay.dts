@@ -25,11 +25,11 @@
         bias-pull-down;
     };
 
-    pps_pins: pps_pins {
-        pins = "gpio22";
-        function = "gpio";
-        bias-pull-down;
-    };
+    /* pps_pins: pps_pins { */
+    /*     pins = "gpio22"; */
+    /*     function = "gpio"; */
+    /*     bias-pull-down; */
+    /* }; */
 
     button_pins: button_pins {
         pins = "gpio12", "gpio13";
@@ -45,12 +45,12 @@
 };
 
 &{/} {
-    app_pps {
-        compatible = "pps-gpio";
-        pinctrl-names = "default";
-        pinctrl-0 = <&pps_pins>;
-        gpios = <&rp1_gpio 22 GPIO_ACTIVE_HIGH>;
-    };
+    /* app_pps { */
+    /*     compatible = "pps-gpio"; */
+    /*     pinctrl-names = "default"; */
+    /*     pinctrl-0 = <&pps_pins>; */
+    /*     gpios = <&rp1_gpio 22 GPIO_ACTIVE_HIGH>; */
+    /* }; */
 
     app_buttons {
         compatible = "gpio-keys";
