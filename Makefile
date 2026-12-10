@@ -14,6 +14,6 @@ saveconfig:
 app:
 	make -C $(APPDIR)
 
-.PHONY: config buildroot
+.PHONY: config buildroot app
 
 
