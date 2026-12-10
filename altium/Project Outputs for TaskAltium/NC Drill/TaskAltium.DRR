@@ -1,0 +1,21 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: TaskAltium.PcbDoc   27.11.2026  22:07:30
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII Plated RoundHoles File : TaskAltium-Plated.TXT
+ASCII Non-Plated RoundHoles File : TaskAltium-NonPlated.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.711mm (28mil)                                           Round             14        PTH        218.61mm (8.61inch)
+T2      0.8mm (31mil)                                             Round             10        PTH        145.17mm (5.72inch)
+T3      0.813mm (32mil)                                           Round             6         PTH        35.56mm (1.40inch)
+T4      0.9mm (35mil)                                             Round             6         PTH        21.59mm (0.85inch)
+T5      1mm (39mil)                                               Round             67        PTH        279.38mm (11.00inch)
+T6      2.75mm (108mil)                                           Round             4         NPTH       165.50mm (6.52inch)
+T7      3.2mm (126mil)                                            Round             7         NPTH       130.71mm (5.15inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              114
+
+Total Processing Time (hh:mm:ss) : 00:00:00
