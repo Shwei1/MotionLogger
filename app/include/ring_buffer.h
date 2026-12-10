@@ -6,7 +6,7 @@
 // The implementation of ring buffer is inspired by kfifo from the Linux kernel.
 
 // Type-erased ring buffer core. Should not be used directly, but only through the RING() macros.
-struct RingCore__ {
+struct ring_core {
 	alignas(64) atomic_size_t head;
 	size_t tail_cached;
 
@@ -19,14 +19,13 @@ struct RingCore__ {
 	uint8_t *data;
 };
 
-void ring_core_init(struct RingCore__ *r, void *storage, size_t esize,
-		    size_t n);
+void ring_core_init(struct ring_core *r, void *storage, size_t esize, size_t n);
 
-bool ring_core_push(struct RingCore__ *r, void const *el);
+bool ring_core_push(struct ring_core *r, void const *el);
 
-bool ring_core_pop(struct RingCore__ *r, void *out);
+bool ring_core_pop(struct ring_core *r, void *out);
 
-bool ring_core_peek(struct RingCore__ *r, void *out);
+bool ring_core_peek(struct ring_core *r, void *out);
 
 // RING(T, N) is an anonymous struct that can hold N elements of type T, representing a ring buffer.
 // Each expansion defines a distinct type, so to use an instance of it make a typedef:
@@ -36,7 +35,7 @@ bool ring_core_peek(struct RingCore__ *r, void *out);
 #define RING(T, N)                                                      \
 	struct {                                                        \
 		union {                                                 \
-			struct RingCore__ core;                         \
+			struct ring_core core;                          \
 			typeof(T) *type;                                \
 		};                                                      \
 		typeof(T) buf[N];                                       \

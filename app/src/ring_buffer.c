@@ -2,7 +2,7 @@
 #include <stdatomic.h>
 #include <string.h>
 
-void ring_core_init(struct RingCore__ *r, void *storage, size_t esize, size_t n)
+void ring_core_init(struct ring_core *r, void *storage, size_t esize, size_t n)
 {
 	atomic_init(&r->head, 0u);
 	atomic_init(&r->tail, 0u);
@@ -11,7 +11,7 @@ void ring_core_init(struct RingCore__ *r, void *storage, size_t esize, size_t n)
 	r->data = storage;
 }
 
-bool ring_core_push(struct RingCore__ *r, void const *el)
+bool ring_core_push(struct ring_core *r, void const *el)
 {
 	size_t head = atomic_load_explicit(&r->head, memory_order_relaxed);
 
@@ -26,7 +26,7 @@ bool ring_core_push(struct RingCore__ *r, void const *el)
 	return true;
 }
 
-bool ring_core_pop(struct RingCore__ *r, void *out)
+bool ring_core_pop(struct ring_core *r, void *out)
 {
 	size_t tail = atomic_load_explicit(&r->tail, memory_order_relaxed);
 
@@ -41,7 +41,7 @@ bool ring_core_pop(struct RingCore__ *r, void *out)
 	return true;
 }
 
-bool ring_core_peek(struct RingCore__ *r, void *out)
+bool ring_core_peek(struct ring_core *r, void *out)
 {
 	size_t tail = atomic_load_explicit(&r->tail, memory_order_relaxed);
 
