@@ -1,0 +1,43 @@
+image boot.vfat {
+	vfat {
+		files = {
+#BOOT_FILES#
+		}
+	}
+
+	size = 32M
+}
+
+# Empty, for the logs. S05data grows it to the end of the card on first boot.
+image data.ext4 {
+	ext4 {
+		label = "data"
+		# mke2fs would pick 1K blocks for a 64M image, but this
+		# grows to the whole card and holds large files
+		extraargs = "-b 4096 -T default"
+	}
+
+	size = 64M
+}
+
+image sdcard.img {
+	hdimage {
+	}
+
+	partition boot {
+		partition-type = 0xC
+		bootable = "true"
+		image = "boot.vfat"
+	}
+
+	partition rootfs {
+		partition-type = 0x83
+		image = "rootfs.ext4"
+	}
+
+	# Last, so it can grow
+	partition data {
+		partition-type = 0x83
+		image = "data.ext4"
+	}
+}

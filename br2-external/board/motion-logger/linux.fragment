@@ -21,3 +21,9 @@ CONFIG_SPI_DW_MMIO=y
 CONFIG_LEDS_GPIO=y
 CONFIG_KEYBOARD_GPIO=y
 
+
+# Software triggers for sensors without a data-ready line (HMC5883L, BMP180),
+# built in so the app can create them through configfs without modprobe
+CONFIG_IIO_CONFIGFS=y
+CONFIG_IIO_SW_TRIGGER=y
+CONFIG_IIO_HRTIMER_TRIGGER=y

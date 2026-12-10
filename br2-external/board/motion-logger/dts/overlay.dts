@@ -20,7 +20,7 @@
     };
 
     spi_irq_pins: spi_irq_pins {
-        pins = "gpio24";
+        pins = "gpio6"; // AC2_INT, header pin 31
         function = "gpio";
         bias-pull-down;
     };
@@ -32,7 +32,7 @@
     /* }; */
 
     button_pins: button_pins {
-        pins = "gpio12", "gpio13";
+        pins = "gpio17", "gpio27"; // S_BTN1 pin 11, S_BTN2 pin 13
         function = "gpio";
         bias-pull-up;
     };
@@ -59,12 +59,12 @@
         // Names aren't decided yet
         button1 {
             linux,code = <KEY_PROG1>;
-            gpios = <&rp1_gpio 12 GPIO_ACTIVE_LOW>;
+            gpios = <&rp1_gpio 17 GPIO_ACTIVE_LOW>;
             debounce-interval = <20>;
         };
         button2 {
             linux,code = <KEY_PROG2>;
-            gpios = <&rp1_gpio 13 GPIO_ACTIVE_LOW>;
+            gpios = <&rp1_gpio 27 GPIO_ACTIVE_LOW>;
             debounce-interval = <20>;
         };
     };
@@ -140,14 +140,14 @@
     accel: accelerometer@0 {
         compatible = "adi,adxl345";
         reg = <0>;
-        spi-max-frequency = <5000000>;
+        spi-max-frequency = <1000000>;
         spi-cpol;
         spi-cpha;
 
         pinctrl-names = "default";
         pinctrl-0 = <&spi_irq_pins>;
         interrupt-parent = <&rp1_gpio>;
-        interrupts = <24 IRQ_TYPE_LEVEL_HIGH>;
+        interrupts = <6 IRQ_TYPE_LEVEL_HIGH>;
         interrupt-names = "INT1";
     };
 };

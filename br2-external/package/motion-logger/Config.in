@@ -1,0 +1,6 @@
+config BR2_PACKAGE_MOTION_LOGGER
+       bool "motion-logger"
+       depends on BR2_TOOLCHAIN_HAS_THREADS
+       depends on BR2_TOOLCHAIN_GCC_AT_LEAST_14
+       help
+        Polls the sensors, logs their data and filters it.

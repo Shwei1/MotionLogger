@@ -1,0 +1,64 @@
+#!/bin/sh
+#
+# Mounts the data partition (mmcblk0p3) where motion-logger writes its logs.
+# On first boot it grows the partition and its filesystem to the end of the
+# card. It never formats anything: the empty filesystem comes in the image.
+
+DISK="mmcblk0"
+PART="${DISK}p3"
+MNT="/var/lib/motion-logger"
+
+# Grows the partition if more than 1 MiB of the card lies past its end
+grow_partition() {
+	disk_size=$(cat "/sys/block/$DISK/size") || return 1
+	start=$(cat "/sys/block/$DISK/$PART/start") || return 1
+	size=$(cat "/sys/block/$DISK/$PART/size") || return 1
+	[ $((disk_size - start - size)) -gt 2048 ] || return 0
+
+	echo "data: growing $PART to the end of the card"
+	# --no-reread: the disk is in use (rootfs); sfdisk then updates just
+	# this partition in the kernel. If that fails it applies next boot.
+	echo ", +" | sfdisk --quiet --no-reread -N 3 "/dev/$DISK" ||
+		echo "data: sfdisk failed, $PART keeps its size"
+}
+
+start() {
+	printf 'Mounting data partition: '
+	grow_partition
+	mkdir -p "$MNT"
+
+	# Preen after power cuts; 4 and up means errors it could not fix
+	e2fsck -p "/dev/$PART" > /dev/null
+	if [ $? -ge 4 ]; then
+		echo "FAIL (e2fsck: run it by hand), logs go to the rootfs"
+		return 1
+	fi
+	if ! mount -t ext4 -o noatime "/dev/$PART" "$MNT"; then
+		echo "FAIL, logs go to the rootfs"
+		return 1
+	fi
+	# Online, and a no-op once the filesystem fills the partition. Run
+	# every boot, so a grow cut short by power loss finishes later.
+	resize2fs "/dev/$PART" > /dev/null 2>&1
+	echo "OK"
+}
+
+stop() {
+	printf 'Unmounting data partition: '
+	if umount "$MNT"; then
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+}
+
+case "$1" in
+	start|stop)
+		"$1";;
+	restart|reload)
+		stop
+		start;;
+	*)
+		echo "Usage: $0 {start|stop|restart|reload}"
+		exit 1
+esac
