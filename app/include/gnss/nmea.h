@@ -1,70 +1,70 @@
 #pragma once
 #include "common.h"
 
-typedef struct {
+struct nmea_time {
 	u8 hour, min, sec;
 	u16 ms;
-} NmeaTime;
+};
 
-typedef struct {
+struct nmea_date {
 	u8 day, month;
 	u16 year;
-} NmeaDate;
+};
 
-typedef enum GnssFixQuality : u8 {
+enum gnss_fix_quality : u8 {
 	GNSS_FIX_NONE = 0,
 	GNSS_FIX_GPS = 1,
 	GNSS_FIX_DGPS = 2,
 	GNSS_FIX_DR = 6,
-} GnssFixQuality;
+};
 
-typedef enum RmcField : u8 {
+enum rmc_field : u8 {
 	RMC_VALID_TIME = 1u << 0,
 	RMC_VALID_POS = 1u << 1,
 	RMC_VALID_SPEED = 1u << 2,
 	RMC_VALID_COURSE = 1u << 3,
 	RMC_VALID_DATE = 1u << 4,
-} RmcField;
+};
 
-typedef struct {
-	NmeaTime time;
-	NmeaDate date;
+struct nmea_rmc {
+	struct nmea_time time;
+	struct nmea_date date;
 	s32 lat_e7; // degrees * 1e7, positive means north
 	s32 lon_e7; // degrees * 1e7, positive means east
 	u32 speed_mm_s;
 	u16 course_cdeg; // degrees * 100
 	bool active;
 	u8 valid; // bitmask for which fields are valid
-} NmeaRmc;
+};
 
-typedef enum GgaField : u8 {
+enum gga_field : u8 {
 	GGA_VALID_TIME = 1u << 0,
 	GGA_VALID_POS = 1u << 1,
 	GGA_VALID_HDOP = 1u << 2,
 	GGA_VALID_ALT = 1u << 3,
-} GgaField;
+};
 
-typedef struct {
-	NmeaTime time;
+struct nmea_gga {
+	struct nmea_time time;
 	s32 lat_e7;
 	s32 lon_e7;
 	s32 alt_mm; // above MSL
 	s32 geoid_sep_mm;
 	u16 hdop_c;
 	u8 num_sats;
-	GnssFixQuality quality;
+	enum gnss_fix_quality quality;
 	u8 valid;
-} NmeaGga;
+};
 
-typedef enum NmeaMessageTag : u8 {
+enum nmea_message_tag : u8 {
 	NMEA_MSG_RMC,
 	NMEA_MSG_GGA,
-} NmeaMessageTag;
+};
 
-typedef struct {
-	NmeaMessageTag kind;
+struct nmea_message {
+	enum nmea_message_tag kind;
 	union {
-		NmeaRmc rmc;
-		NmeaGga gga;
+		struct nmea_rmc rmc;
+		struct nmea_gga gga;
 	};
-} NmeaMessage;
+};
